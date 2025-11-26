@@ -1,0 +1,14 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Route /api/helloworld to public/api/helloworld.php
+    RewriteRule ^api/helloworld/?$ api/helloworld.php [QSA,NC,L]
+
+    # Route /api/product and /api/product/ to public/api/product.php
+    RewriteRule ^api/product/?$ api/product.php [QSA,NC,L]
+
+    # Route /api/product/{id} to public/api/product.php?id={id}
+    RewriteRule ^api/product/([0-9]+)/?$ api/product.php?id=$1 [QSA,NC,L]
+</IfModule>
+
+
